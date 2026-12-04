@@ -43,6 +43,27 @@ body.wp-admin {
   color-scheme: var(--alpaca-color-scheme, light);
   accent-color: var(--alpaca-accent);
 
+  .alpaca-details-grid__item {
+    :is(
+      .components-form-token-field__suggestions,
+      .components-form-token-field__suggestions-list
+    ) {
+      border-color: var(--alpaca-border-muted);
+      color: var(--alpaca-text-on-dark);
+      background: var(--alpaca-dark-surface);
+    }
+
+    .components-form-token-field__suggestion {
+      color: var(--alpaca-text-on-dark);
+      background: transparent;
+
+      &:is(:hover, [aria-selected="true"]) {
+        color: var(--alpaca-text-on-dark);
+        background: var(--alpaca-dark-accent);
+      }
+    }
+  }
+
   &.plugin-install-php.alpaca-mode-dark {
     .plugins-popular-tags-wrapper .popular-tags {
       border: 0;

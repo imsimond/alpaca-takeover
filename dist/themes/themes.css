@@ -36,6 +36,22 @@ body.wp-admin {
   accent-color: var(--alpaca-accent);
 }
 
+body.wp-admin .alpaca-details-grid__item :is(.components-form-token-field__suggestions, .components-form-token-field__suggestions-list) {
+  border-color: var(--alpaca-border-muted);
+  color: var(--alpaca-text-on-dark);
+  background: var(--alpaca-dark-surface);
+}
+
+body.wp-admin .alpaca-details-grid__item .components-form-token-field__suggestion {
+  color: var(--alpaca-text-on-dark);
+  background: none;
+}
+
+body.wp-admin .alpaca-details-grid__item .components-form-token-field__suggestion:is(:hover, [aria-selected="true"]) {
+  color: var(--alpaca-text-on-dark);
+  background: var(--alpaca-dark-accent);
+}
+
 body.wp-admin.plugin-install-php.alpaca-mode-dark .plugins-popular-tags-wrapper .popular-tags {
   color: var(--alpaca-ink);
   box-shadow: none;
