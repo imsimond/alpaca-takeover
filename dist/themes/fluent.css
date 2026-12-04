@@ -1,0 +1,966 @@
+body.wp-admin.alpaca-theme-fluent {
+  --alpaca-font: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --alpaca-font-size-body: 14px;
+  --alpaca-font-size-small: 12px;
+  --alpaca-font-size-label: 12px;
+  --alpaca-font-size-nav: 14px;
+  --alpaca-font-size-heading: 16px;
+  --alpaca-font-size-title: 24px;
+  --alpaca-space-unit: 4px;
+  --alpaca-border-width: 1px;
+  --alpaca-radius-sm: 2px;
+  --alpaca-radius-control: 4px;
+  --alpaca-radius-md: 6px;
+  --alpaca-radius-lg: 8px;
+  --alpaca-radius-xl: 12px;
+  --alpaca-shadow-y: 2px;
+  --alpaca-shadow-blur: 8px;
+  --alpaca-shadow-opacity: 12%;
+  --alpaca-popover-shadow-y: 8px;
+  --alpaca-popover-shadow-blur: 20px;
+}
+
+body.wp-admin.alpaca-theme-fluent .components-checkbox-control {
+  --checkbox-input-size: 20px;
+}
+
+body.wp-admin.alpaca-theme-fluent .components-checkbox-control .components-checkbox-control__input[type="checkbox"] {
+  width: var(--checkbox-input-size);
+  height: var(--checkbox-input-size);
+  margin-inline-end: 0;
+}
+
+body.wp-admin.alpaca-theme-fluent .wrap .page-title-action:is(:hover, :focus, :active) {
+  min-height: var(--alpaca-control-height);
+  padding: var(--alpaca-control-pad-y) var(--alpaca-control-pad-x);
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+body.wp-admin.alpaca-theme-fluent.alpaca-mode-light {
+  --alpaca-ink: #242424;
+  --alpaca-chrome-surface: #f5f5f5;
+  --alpaca-line: #d1d1d1;
+  --alpaca-paper: #fff;
+  --alpaca-surface: #fafafa;
+  --alpaca-dark-surface: #f5f5f5;
+  --alpaca-dark-accent: #ebebeb;
+  --alpaca-text-on-dark: #242424;
+  --alpaca-text-on-accent: #fff;
+  --alpaca-text-muted: #616161;
+  --alpaca-border-muted: #d1d1d1;
+  --alpaca-accent: #0f6cbd;
+  --alpaca-accent-hover: #115ea3;
+  --alpaca-danger: #c50f1f;
+  --alpaca-danger-strong: #b10e1c;
+  --alpaca-danger-surface: #fdf6f6;
+  --alpaca-danger-border: #f1bbbc;
+  --alpaca-icon-muted: #616161;
+  --alpaca-shadow-color: #000;
+  --alpaca-columnbg: #f5f5f5;
+  --alpaca-columnbg-alt-1: #f0f0f0;
+  --alpaca-columnbg-alt-2: #fafafa;
+  --alpaca-color-scheme: light;
+}
+
+body.wp-admin.alpaca-theme-fluent.alpaca-mode-dark, html[data-alpaca-fluent-mode="dark"] body.wp-admin.alpaca-theme-fluent {
+  --alpaca-ink: #fff;
+  --alpaca-chrome-surface: #1f1f1f;
+  --alpaca-line: #424242;
+  --alpaca-paper: #292929;
+  --alpaca-surface: #1f1f1f;
+  --alpaca-dark-surface: #1f1f1f;
+  --alpaca-dark-accent: #3d3d3d;
+  --alpaca-text-on-dark: #fff;
+  --alpaca-text-on-accent: #fff;
+  --alpaca-text-muted: #d6d6d6;
+  --alpaca-border-muted: #424242;
+  --alpaca-accent: #479ef5;
+  --alpaca-accent-hover: #62abf5;
+  --alpaca-danger: #c50f1f;
+  --alpaca-danger-strong: #dc626d;
+  --alpaca-danger-surface: #3b0509;
+  --alpaca-danger-border: #c50f1f;
+  --alpaca-icon-muted: #adadad;
+  --alpaca-shadow-color: #000;
+  --alpaca-columnbg: #1f1f1f;
+  --alpaca-columnbg-alt-1: #141414;
+  --alpaca-columnbg-alt-2: #1f1f1f;
+  --alpaca-color-scheme: dark;
+}
+
+body.toplevel_page_project-board.alpaca-theme-fluent .wp-heading-inline {
+  font-weight: 600;
+  line-height: 32px;
+}
+
+body.toplevel_page_project-board.alpaca-theme-fluent #project-board .alpaca-container:nth-child(3n+2) {
+  --alpaca-columnbg: var(--alpaca-columnbg-alt-1);
+}
+
+body.toplevel_page_project-board.alpaca-theme-fluent #project-board .alpaca-container:nth-child(3n) {
+  --alpaca-columnbg: var(--alpaca-columnbg-alt-2);
+}
+
+body.toplevel_page_project-board.alpaca-theme-fluent #alpaca-add-issue {
+  border: var(--alpaca-border-width) solid var(--alpaca-accent);
+  border-radius: var(--alpaca-radius-control);
+  color: var(--alpaca-text-on-accent);
+  background: var(--alpaca-accent);
+  box-shadow: none;
+  transition: background-color .14s, border-color .14s, color .14s;
+}
+
+body.toplevel_page_project-board.alpaca-theme-fluent #alpaca-add-issue:hover:not(:disabled, [aria-disabled="true"]), body.toplevel_page_project-board.alpaca-theme-fluent #alpaca-add-issue:active:not(:disabled, [aria-disabled="true"]) {
+  border-color: var(--alpaca-accent-hover);
+  color: var(--alpaca-text-on-accent);
+  background: var(--alpaca-accent-hover);
+  box-shadow: none;
+}
+
+body.toplevel_page_project-board.alpaca-theme-fluent #alpaca-add-issue:focus-visible {
+  outline: 2px solid var(--alpaca-accent);
+  outline-offset: 2px;
+}
+
+body.toplevel_page_project-board.alpaca-theme-fluent #alpaca-add-issue {
+  font-weight: 600;
+}
+
+body.toplevel_page_project-board.alpaca-theme-fluent #project-board-controls #project-board-controls-mount > *, body.toplevel_page_project-board.alpaca-theme-fluent #project-board-controls #project-board-controls-mount .alpaca-board-control {
+  box-sizing: border-box;
+  height: var(--alpaca-control-height);
+  min-height: var(--alpaca-control-height);
+}
+
+body.toplevel_page_project-board.alpaca-theme-fluent #project-board-controls #project-board-controls-mount .alpaca-board-filter-control.is-active-filter {
+  padding-block: 0;
+}
+
+body.toplevel_page_project-board.alpaca-theme-fluent #project-board-controls .alpaca-board-control {
+  border-color: var(--alpaca-border-muted);
+  border-radius: var(--alpaca-radius-control);
+  color: var(--alpaca-ink);
+  background: var(--alpaca-paper);
+  box-shadow: none;
+  font-weight: 500;
+}
+
+body.toplevel_page_project-board.alpaca-theme-fluent #project-board-controls .alpaca-board-control:is(:hover, .is-open) {
+  border-color: var(--alpaca-text-muted);
+  background: var(--alpaca-dark-surface);
+}
+
+body.toplevel_page_project-board.alpaca-theme-fluent #project-board-controls .alpaca-board-control:focus-visible, body.toplevel_page_project-board.alpaca-theme-fluent #project-board-controls .alpaca-board-control:focus-within {
+  outline: 2px solid var(--alpaca-accent);
+  outline-offset: 2px;
+}
+
+body.toplevel_page_project-board.alpaca-theme-fluent #project-board-controls .alpaca-board-filter-control.is-active-filter .alpaca-filter-control-trigger {
+  box-shadow: none;
+  background: none;
+  border: 0;
+  border-radius: 0;
+}
+
+body.toplevel_page_project-board.alpaca-theme-fluent #project-board-controls .alpaca-board-search {
+  border: var(--alpaca-border-width) solid var(--alpaca-border-muted);
+}
+
+body.toplevel_page_project-board.alpaca-theme-fluent #project-board-controls .alpaca-board-search:hover, body.toplevel_page_project-board.alpaca-theme-fluent #project-board-controls .alpaca-board-search:focus-within {
+  border-color: var(--alpaca-accent);
+  background: var(--alpaca-paper);
+  box-shadow: none;
+}
+
+body.toplevel_page_project-board.alpaca-theme-fluent #project-board-controls .alpaca-board-search .components-search-control input[type="search"] {
+  color: var(--alpaca-ink);
+  background: none;
+}
+
+body.toplevel_page_project-board.alpaca-theme-fluent #project-board-controls .alpaca-board-search .components-search-control input[type="search"]::placeholder {
+  color: var(--alpaca-text-muted);
+  opacity: 1;
+}
+
+body.toplevel_page_project-board.alpaca-theme-fluent :is(#project-board, .alpaca-drag-clone) .components-button.is-primary {
+  border: var(--alpaca-border-width) solid var(--alpaca-accent);
+  border-radius: var(--alpaca-radius-control);
+  color: var(--alpaca-text-on-accent);
+  background: var(--alpaca-accent);
+  box-shadow: none;
+  transition: background-color .14s, border-color .14s, color .14s;
+}
+
+body.toplevel_page_project-board.alpaca-theme-fluent :is(#project-board, .alpaca-drag-clone) .components-button.is-primary:hover:not(:disabled, [aria-disabled="true"]), body.toplevel_page_project-board.alpaca-theme-fluent :is(#project-board, .alpaca-drag-clone) .components-button.is-primary:active:not(:disabled, [aria-disabled="true"]) {
+  border-color: var(--alpaca-accent-hover);
+  color: var(--alpaca-text-on-accent);
+  background: var(--alpaca-accent-hover);
+  box-shadow: none;
+}
+
+body.toplevel_page_project-board.alpaca-theme-fluent :is(#project-board, .alpaca-drag-clone) .components-button.is-primary:focus-visible {
+  outline: 2px solid var(--alpaca-accent);
+  outline-offset: 2px;
+}
+
+body.toplevel_page_project-board.alpaca-theme-fluent :is(#project-board, .alpaca-drag-clone) .components-button.is-secondary {
+  border: var(--alpaca-border-width) solid var(--alpaca-border-muted);
+  border-radius: var(--alpaca-radius-control);
+  color: var(--alpaca-ink);
+  background: var(--alpaca-dark-surface);
+  box-shadow: none;
+  transition: background-color .14s, border-color .14s, color .14s;
+}
+
+body.toplevel_page_project-board.alpaca-theme-fluent :is(#project-board, .alpaca-drag-clone) .components-button.is-secondary:hover:not(:disabled, [aria-disabled="true"]), body.toplevel_page_project-board.alpaca-theme-fluent :is(#project-board, .alpaca-drag-clone) .components-button.is-secondary:active:not(:disabled, [aria-disabled="true"]) {
+  border-color: var(--alpaca-border-muted);
+  color: var(--alpaca-ink);
+  background: var(--alpaca-dark-accent);
+  box-shadow: none;
+}
+
+body.toplevel_page_project-board.alpaca-theme-fluent :is(#project-board, .alpaca-drag-clone) .components-button.is-secondary:focus-visible {
+  outline: 2px solid var(--alpaca-accent);
+  outline-offset: 2px;
+}
+
+body.toplevel_page_project-board.alpaca-theme-fluent :is(#project-board, .alpaca-drag-clone) .components-button.is-tertiary {
+  border-radius: var(--alpaca-radius-control);
+  color: var(--alpaca-ink);
+  box-shadow: none;
+  background: none;
+  border: 0;
+  transition: color .14s;
+}
+
+body.toplevel_page_project-board.alpaca-theme-fluent :is(#project-board, .alpaca-drag-clone) .components-button.is-tertiary:hover:not(:disabled, [aria-disabled="true"]), body.toplevel_page_project-board.alpaca-theme-fluent :is(#project-board, .alpaca-drag-clone) .components-button.is-tertiary:active:not(:disabled, [aria-disabled="true"]) {
+  color: var(--alpaca-accent);
+  box-shadow: none;
+  background: none;
+}
+
+body.toplevel_page_project-board.alpaca-theme-fluent :is(#project-board, .alpaca-drag-clone) .components-button.is-tertiary:focus-visible {
+  outline: 2px solid var(--alpaca-accent);
+  outline-offset: 2px;
+}
+
+body.toplevel_page_project-board.alpaca-theme-fluent #project-board .alpaca-container {
+  border: var(--alpaca-border-width) solid var(--alpaca-border-muted);
+  border-radius: var(--alpaca-radius-lg);
+  box-shadow: none;
+}
+
+body.toplevel_page_project-board.alpaca-theme-fluent #project-board .alpaca-container-header {
+  border: 0;
+}
+
+body.toplevel_page_project-board.alpaca-theme-fluent #project-board .alpaca-container-header h2 {
+  font-size: var(--alpaca-font-size-heading);
+  font-weight: 600;
+  line-height: 22px;
+}
+
+body.toplevel_page_project-board.alpaca-theme-fluent #project-board .alpaca-item-count {
+  color: var(--alpaca-text-muted);
+  font-size: var(--alpaca-font-size-small);
+  font-weight: 400;
+  line-height: 16px;
+}
+
+body.toplevel_page_project-board.alpaca-theme-fluent #project-board .alpaca-item-inner, body.toplevel_page_project-board.alpaca-theme-fluent #project-board .alpaca-item .components-card {
+  border: var(--alpaca-border-width) solid var(--alpaca-border-muted);
+  border-radius: var(--alpaca-radius-control);
+  background: var(--alpaca-paper);
+  box-shadow: none;
+}
+
+body.toplevel_page_project-board.alpaca-theme-fluent #project-board .alpaca-item-inner:hover {
+  border-color: var(--alpaca-text-muted);
+  background: var(--alpaca-dark-surface);
+  box-shadow: none;
+  transform: none;
+}
+
+body.toplevel_page_project-board.alpaca-theme-fluent #project-board .alpaca-item.is-high-priority .alpaca-item-inner {
+  border-color: var(--alpaca-danger);
+  background: var(--alpaca-danger-surface);
+  box-shadow: none;
+}
+
+body.toplevel_page_project-board.alpaca-theme-fluent #project-board .alpaca-item-priority-badge svg {
+  color: var(--alpaca-danger-strong);
+}
+
+body.toplevel_page_project-board.alpaca-theme-fluent #project-board .alpaca-item.is-high-priority .alpaca-item-priority-badge svg {
+  border-color: var(--alpaca-danger-border);
+}
+
+body.toplevel_page_project-board.alpaca-theme-fluent #project-board .alpaca-item-deadline[data-deadline-state="late"] {
+  background-color: var(--alpaca-danger);
+}
+
+body.toplevel_page_project-board.alpaca-theme-fluent #project-board .alpaca-container-controls .components-button {
+  border-radius: var(--alpaca-radius-control);
+  color: var(--alpaca-text-muted);
+  box-shadow: none;
+  background: none;
+  border-color: #0000;
+  font-weight: 400;
+}
+
+body.toplevel_page_project-board.alpaca-theme-fluent #project-board .alpaca-container-controls .components-button:hover:not(:disabled, [aria-disabled="true"]) {
+  color: var(--alpaca-ink);
+  background: var(--alpaca-dark-surface);
+  box-shadow: none;
+  border-color: #0000;
+}
+
+body.toplevel_page_project-board.alpaca-theme-fluent #project-board .alpaca-container-controls .components-button:focus:not(:focus-visible) {
+  box-shadow: none;
+  border-color: #0000;
+  outline: none;
+}
+
+body.toplevel_page_project-board.alpaca-theme-fluent #project-board .alpaca-container-controls .components-button:focus-visible {
+  outline: 2px solid var(--alpaca-accent);
+  outline-offset: 2px;
+}
+
+body.toplevel_page_project-board.alpaca-theme-fluent :is(.alpaca-filter-control-popover, .components-dropdown-menu__popover) .components-popover__content {
+  border: var(--alpaca-border-width) solid var(--alpaca-border-muted);
+  border-radius: var(--alpaca-radius-lg);
+  color: var(--alpaca-ink);
+  background: var(--alpaca-paper);
+  box-shadow: var(--alpaca-popover-shadow);
+}
+
+body.toplevel_page_project-board.alpaca-theme-fluent .components-dropdown-menu__menu-item {
+  border-radius: var(--alpaca-radius-control);
+  color: var(--alpaca-ink);
+  box-shadow: none;
+  background: none;
+  font-weight: 400;
+}
+
+body.toplevel_page_project-board.alpaca-theme-fluent .components-dropdown-menu__menu-item .dashicon {
+  color: var(--alpaca-text-muted);
+}
+
+body.toplevel_page_project-board.alpaca-theme-fluent .components-dropdown-menu__menu-item:is(:hover, :focus-visible) {
+  color: var(--alpaca-ink);
+  background: var(--alpaca-dark-surface);
+  box-shadow: none;
+}
+
+body.toplevel_page_project-board.alpaca-theme-fluent .components-dropdown-menu__menu-item:focus-visible {
+  outline: 2px solid var(--alpaca-accent);
+  outline-offset: 2px;
+}
+
+body.toplevel_page_project-board.alpaca-theme-fluent .alpaca-filter-control-popover:before {
+  display: none;
+}
+
+body.toplevel_page_project-board.alpaca-theme-fluent .alpaca-filter-control-section-title {
+  color: var(--alpaca-text-muted);
+  font-size: var(--alpaca-font-size-label);
+  letter-spacing: normal;
+  text-transform: none;
+  clip: rect(1px, 1px, 1px, 1px);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  font-weight: 600;
+  position: absolute;
+  overflow: hidden;
+}
+
+body.toplevel_page_project-board.alpaca-theme-fluent .alpaca-filter-control-popover-content {
+  max-height: min(70vh, 40rem);
+  min-width: calc(var(--alpaca-filter-popover-trigger-width) - 2px);
+}
+
+body.toplevel_page_project-board.alpaca-theme-fluent .alpaca-filter-control-popover .components-popover__content {
+  width: max-content;
+  max-width: calc(100vw - 2rem);
+}
+
+body.toplevel_page_project-board.alpaca-theme-fluent .alpaca-filter-control-inline-list {
+  flex-flow: column;
+  gap: 2px;
+  display: flex;
+}
+
+body.toplevel_page_project-board.alpaca-theme-fluent .alpaca-filter-control-option {
+  box-sizing: border-box;
+  border-radius: var(--alpaca-radius-control);
+  width: 100%;
+  min-height: 32px;
+  color: var(--alpaca-ink);
+  text-align: start;
+  background: none;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 4px 8px;
+  font-weight: 400;
+  display: flex;
+}
+
+body.toplevel_page_project-board.alpaca-theme-fluent .alpaca-filter-control-option:is(:hover, :focus-visible) {
+  color: var(--alpaca-ink);
+  background: var(--alpaca-dark-accent);
+}
+
+body.toplevel_page_project-board.alpaca-theme-fluent .alpaca-filter-control-option:focus-visible {
+  outline: 2px solid var(--alpaca-accent);
+  outline-offset: -2px;
+}
+
+body.toplevel_page_project-board.alpaca-theme-fluent .alpaca-filter-control-option .alpaca-label-pill {
+  white-space: normal;
+  max-width: 100%;
+}
+
+body.toplevel_page_project-board.alpaca-theme-fluent .alpaca-filter-control-assignee-option .alpaca-user {
+  border-radius: var(--alpaca-radius-control);
+  background: none;
+  border: 0;
+  width: 100%;
+  padding: 0;
+}
+
+body.toplevel_page_project-board.alpaca-theme-fluent .alpaca-filter-control-assignee-option .alpaca-user-name {
+  min-width: 0;
+  font-size: var(--alpaca-font-size-body);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: normal;
+  overflow: hidden;
+}
+
+body.toplevel_page_project-board.alpaca-theme-fluent .alpaca-deadline-filter-popover .components-toggle-group-control {
+  background: none;
+  border: 0;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 2px;
+  block-size: auto;
+  display: flex;
+}
+
+body.toplevel_page_project-board.alpaca-theme-fluent .alpaca-deadline-filter-popover .components-toggle-group-control-option-base {
+  box-sizing: border-box;
+  border-radius: var(--alpaca-radius-control);
+  width: 100%;
+  min-height: 32px;
+  color: var(--alpaca-text-muted);
+  box-shadow: none;
+  background: none;
+  border: 0;
+  justify-content: flex-start;
+}
+
+body.toplevel_page_project-board.alpaca-theme-fluent .alpaca-deadline-filter-popover .components-toggle-group-control-option-base[aria-checked="true"], body.toplevel_page_project-board.alpaca-theme-fluent .alpaca-deadline-filter-popover .components-toggle-group-control-option-base:is(:hover, :focus-visible) {
+  color: var(--alpaca-ink);
+  background: var(--alpaca-dark-accent);
+}
+
+body.toplevel_page_project-board.alpaca-theme-fluent .alpaca-deadline-filter-popover .components-toggle-group-control-option-base:focus-visible {
+  outline: 2px solid var(--alpaca-accent);
+  outline-offset: -2px;
+}
+
+body.wp-admin.alpaca-mode-dark.toplevel_page_project-board.alpaca-theme-fluent #project-board .alpaca-container-controls button {
+  border-color: #0000;
+}
+
+body.wp-admin.alpaca-theme-fluent #wpadminbar {
+  color: var(--alpaca-ink);
+}
+
+body.wp-admin.alpaca-theme-fluent #wpadminbar .ab-icon, body.wp-admin.alpaca-theme-fluent #wpadminbar .ab-icon:before {
+  color: var(--alpaca-text-muted);
+}
+
+body.wp-admin.alpaca-theme-fluent #wpadminbar > #wp-toolbar > ul.ab-top-menu > li:is(:hover, :focus-within, .hover) > a.ab-item, body.wp-admin.alpaca-theme-fluent #wpadminbar > #wp-toolbar > ul.ab-top-menu > li:is(:hover, :focus-within, .hover) > a.ab-item .ab-icon, body.wp-admin.alpaca-theme-fluent #wpadminbar > #wp-toolbar > ul.ab-top-menu > li:is(:hover, :focus-within, .hover) > a.ab-item .ab-icon:before {
+  color: var(--alpaca-admin-bar-hover, var(--alpaca-accent-hover));
+}
+
+body.wp-admin.alpaca-theme-fluent #wpadminbar > #wp-toolbar > ul.ab-top-menu > li:is(:hover, :focus-within, .hover) > a.ab-item {
+  background-color: var(--alpaca-dark-accent);
+}
+
+body.wp-admin.alpaca-theme-fluent #alpaca-inbox-panel {
+  --alpaca-side-panel-border: var(--alpaca-border-width) solid
+    var(--alpaca-border-muted);
+  color: var(--alpaca-ink);
+  background: var(--alpaca-paper);
+  border-color: var(--alpaca-border-muted);
+}
+
+body.wp-admin.alpaca-theme-fluent #alpaca-inbox-panel .alpaca-inbox-panel-header h2 {
+  color: var(--alpaca-ink);
+}
+
+body.wp-admin.alpaca-theme-fluent #alpaca-inbox-panel .alpaca-inbox-panel-toolbar > .components-button.is-tertiary {
+  border-radius: var(--alpaca-radius-control);
+  color: var(--alpaca-ink);
+  box-shadow: none;
+  text-shadow: none;
+  background: none;
+  border-color: #0000;
+  font-weight: 500;
+}
+
+body.wp-admin.alpaca-theme-fluent #alpaca-inbox-panel .alpaca-inbox-panel-toolbar > .components-button.is-tertiary:hover:not(:disabled), body.wp-admin.alpaca-theme-fluent #alpaca-inbox-panel .alpaca-inbox-panel-toolbar > .components-button.is-tertiary:focus-visible {
+  color: var(--alpaca-ink);
+  background: var(--alpaca-dark-accent);
+  border-color: #0000;
+}
+
+body.wp-admin.alpaca-theme-fluent #alpaca-inbox-panel .alpaca-inbox-panel-toolbar > .components-button.is-tertiary:focus-visible {
+  outline: 2px solid var(--alpaca-accent);
+  outline-offset: 2px;
+}
+
+body.wp-admin.alpaca-theme-fluent #alpaca-inbox-panel .alpaca-inbox-panel-toolbar > .components-button.is-tertiary:disabled {
+  color: var(--alpaca-icon-muted);
+  box-shadow: none;
+  opacity: 1;
+  background: none;
+  border-color: #0000;
+}
+
+body.wp-admin.alpaca-theme-fluent #alpaca-inbox-panel .components-toggle-group-control {
+  border-color: var(--alpaca-border-muted);
+  background: var(--alpaca-surface);
+}
+
+body.wp-admin.alpaca-theme-fluent #alpaca-inbox-panel .components-toggle-group-control-option-base {
+  color: var(--alpaca-text-muted);
+  background: none;
+}
+
+body.wp-admin.alpaca-theme-fluent #alpaca-inbox-panel .components-toggle-group-control-option-base[aria-checked="true"], body.wp-admin.alpaca-theme-fluent #alpaca-inbox-panel .components-toggle-group-control-option-base:hover, body.wp-admin.alpaca-theme-fluent #alpaca-inbox-panel .components-toggle-group-control-option-base:focus-visible {
+  color: var(--alpaca-ink);
+  background: var(--alpaca-dark-accent);
+}
+
+body.wp-admin.alpaca-theme-fluent #alpaca-inbox-panel .components-toggle-group-control-option-base:focus-visible {
+  outline-color: var(--alpaca-accent);
+}
+
+body.wp-admin.alpaca-theme-fluent #alpaca-inbox-panel :is(.alpaca-inbox-panel-header p, .alpaca-inbox-close, .alpaca-inbox-loading, .alpaca-inbox-empty-state, .alpaca-comment-date, .alpaca-comment-on-title) {
+  color: var(--alpaca-text-muted);
+}
+
+body.wp-admin.alpaca-theme-fluent #alpaca-inbox-panel .alpaca-inbox-list.alpaca-comments-timeline:before {
+  background-color: var(--alpaca-border-muted);
+}
+
+body.wp-admin.alpaca-theme-fluent #alpaca-inbox-panel .alpaca-inbox-entry-item[data-source="human"] .alpaca-timeline-content, body.wp-admin.alpaca-theme-fluent #alpaca-inbox-panel .alpaca-inbox-filter-group .components-toggle-group-control {
+  color: var(--alpaca-ink);
+  background: var(--alpaca-surface);
+  border-color: var(--alpaca-border-muted);
+}
+
+body.wp-admin.alpaca-theme-fluent #alpaca-inbox-panel .alpaca-inbox-entry.is-unread .alpaca-inbox-entry-item[data-source="human"] .alpaca-timeline-content {
+  background: var(--alpaca-surface);
+  border-color: var(--alpaca-border-muted);
+  box-shadow: none;
+}
+
+body.wp-admin.alpaca-theme-fluent #alpaca-inbox-panel .alpaca-inbox-entry-button:hover .alpaca-timeline-content, body.wp-admin.alpaca-theme-fluent #alpaca-inbox-panel .alpaca-inbox-entry-button:focus-visible .alpaca-timeline-content {
+  background: var(--alpaca-dark-accent);
+}
+
+body.wp-admin.alpaca-theme-fluent #alpaca-inbox-panel .alpaca-comment-header {
+  color: var(--alpaca-text-muted);
+  background: var(--alpaca-dark-surface);
+  border-block-end-color: var(--alpaca-border-muted);
+}
+
+body.wp-admin.alpaca-theme-fluent #alpaca-inbox-panel .alpaca-comment-header strong, body.wp-admin.alpaca-theme-fluent #alpaca-inbox-panel .alpaca-comment-content {
+  color: var(--alpaca-ink);
+}
+
+body.wp-admin.alpaca-theme-fluent #alpaca-inbox-panel .alpaca-inbox-panel-footer {
+  border-top-color: var(--alpaca-border-muted);
+}
+
+body.wp-admin.alpaca-theme-fluent :is(.alpaca-settings-tabs, .components-modal__frame.alpaca-details-modal .alpaca-issue-tabs) .components-tab-panel__tabs {
+  border-bottom-color: var(--alpaca-border-muted);
+}
+
+body.wp-admin.alpaca-theme-fluent :is(.alpaca-settings-tabs, .components-modal__frame.alpaca-details-modal .alpaca-issue-tabs) .components-tab-panel__tabs-item {
+  box-shadow: none;
+  background: none;
+  border: 0;
+  border-radius: 0;
+}
+
+body.wp-admin.alpaca-theme-fluent :is(.alpaca-settings-tabs, .components-modal__frame.alpaca-details-modal .alpaca-issue-tabs) .components-tab-panel__tabs-item:not(.is-active) {
+  color: var(--alpaca-text-muted);
+}
+
+body.wp-admin.alpaca-theme-fluent :is(.alpaca-settings-tabs, .components-modal__frame.alpaca-details-modal .alpaca-issue-tabs) .components-tab-panel__tabs-item.is-active {
+  color: var(--alpaca-accent);
+  box-shadow: inset 0 -3px 0 var(--alpaca-accent);
+  background: none;
+  border: 0;
+}
+
+body.wp-admin.alpaca-theme-fluent :is(.alpaca-settings-tabs, .components-modal__frame.alpaca-details-modal .alpaca-issue-tabs) .components-tab-panel__tabs-item.is-active:hover {
+  color: var(--alpaca-accent-hover);
+  box-shadow: inset 0 -3px 0 var(--alpaca-accent-hover);
+}
+
+body.wp-admin.alpaca-theme-fluent :is(.alpaca-settings-tabs, .components-modal__frame.alpaca-details-modal .alpaca-issue-tabs) .components-tab-panel__tabs-item.is-active:focus-visible {
+  outline: 2px solid var(--alpaca-accent);
+  outline-offset: 2px;
+}
+
+@media (width >= 782.01px) {
+  body.wp-admin.alpaca-theme-fluent #adminmenu > #alpaca-utility-menu {
+    align-items: center;
+    gap: 4px;
+    display: flex;
+  }
+
+  body.wp-admin.alpaca-theme-fluent #adminmenu .alpaca-fluent-mode-toggle__label {
+    display: none;
+  }
+}
+
+body.wp-admin.alpaca-theme-fluent #adminmenu #alpaca-fluent-mode-toggle {
+  box-sizing: border-box;
+  border-radius: var(--alpaca-radius-md);
+  width: 80px;
+  min-width: 80px;
+  height: 44px;
+  min-height: 44px;
+  color: var(--alpaca-text-muted);
+  box-shadow: none;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  justify-content: center;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  transition: color .14s, background-color .14s;
+  display: flex;
+}
+
+body.wp-admin.alpaca-theme-fluent #adminmenu #alpaca-fluent-mode-toggle:hover {
+  color: var(--alpaca-ink);
+  background: var(--alpaca-dark-accent);
+}
+
+body.wp-admin.alpaca-theme-fluent #adminmenu #alpaca-fluent-mode-toggle:focus:not(:focus-visible) {
+  box-shadow: none;
+  outline: none;
+}
+
+body.wp-admin.alpaca-theme-fluent #adminmenu #alpaca-fluent-mode-toggle:focus-visible {
+  outline: 2px solid var(--alpaca-accent);
+  outline-offset: 2px;
+}
+
+body.wp-admin.alpaca-theme-fluent #adminmenu #alpaca-fluent-mode-toggle[aria-checked="true"] .alpaca-fluent-mode-toggle__track {
+  border-color: var(--alpaca-accent);
+  background: var(--alpaca-accent);
+}
+
+body.wp-admin.alpaca-theme-fluent #adminmenu #alpaca-fluent-mode-toggle[aria-checked="true"] .alpaca-fluent-mode-toggle__thumb {
+  background: var(--alpaca-text-on-accent);
+  inset-inline-start: calc(100% - 14px);
+}
+
+body.wp-admin.alpaca-theme-fluent .alpaca-fluent-mode-toggle__label {
+  display: none;
+}
+
+body.wp-admin.alpaca-theme-fluent .alpaca-fluent-mode-toggle__control {
+  align-items: center;
+  gap: 5px;
+  display: flex;
+}
+
+body.wp-admin.alpaca-theme-fluent .alpaca-fluent-mode-toggle__icon {
+  width: 14px;
+  height: 14px;
+  color: var(--alpaca-text-muted);
+  flex: 0 0 14px;
+  transition: color .14s;
+  display: block;
+}
+
+body.wp-admin.alpaca-theme-fluent #adminmenu #alpaca-fluent-mode-toggle:not([aria-checked="true"]) .alpaca-fluent-mode-toggle__icon--sun, body.wp-admin.alpaca-theme-fluent #adminmenu #alpaca-fluent-mode-toggle[aria-checked="true"] .alpaca-fluent-mode-toggle__icon--moon {
+  color: var(--alpaca-accent);
+}
+
+body.wp-admin.alpaca-theme-fluent .alpaca-fluent-mode-toggle__track {
+  box-sizing: border-box;
+  border: 1px solid var(--alpaca-border-muted);
+  background: var(--alpaca-dark-surface);
+  border-radius: 999px;
+  width: 36px;
+  height: 20px;
+  transition: background-color .14s, border-color .14s;
+  display: block;
+  position: relative;
+}
+
+body.wp-admin.alpaca-theme-fluent .alpaca-fluent-mode-toggle__thumb {
+  background: var(--alpaca-text-muted);
+  border-radius: 50%;
+  width: 12px;
+  height: 12px;
+  transition: inset-inline-start .14s, background-color .14s;
+  position: absolute;
+  inset-block-start: 3px;
+  inset-inline-start: 3px;
+}
+
+@media (width <= 782px) {
+  body.wp-admin.alpaca-theme-fluent #adminmenu #alpaca-fluent-mode-toggle {
+    width: 100%;
+    min-width: 0;
+    color: var(--alpaca-text-on-dark);
+    justify-content: space-between;
+    padding: 8px 12px;
+    display: flex;
+  }
+
+  body.wp-admin.alpaca-theme-fluent #adminmenu .alpaca-fluent-mode-toggle__label {
+    display: inline;
+  }
+}
+
+body.wp-admin.alpaca-theme-fluent .components-modal__frame.alpaca-details-modal, body.wp-admin.alpaca-theme-fluent .components-modal__frame.alpaca-details-modal .components-modal__header {
+  border-color: var(--alpaca-border-muted);
+}
+
+body.wp-admin.alpaca-theme-fluent .components-modal__frame.alpaca-details-modal .alpaca-issue-title {
+  font-size: var(--alpaca-font-size-title);
+  font-weight: 600;
+  line-height: 32px;
+}
+
+body.wp-admin.alpaca-theme-fluent .components-modal__frame.alpaca-details-modal .alpaca-issue-meta {
+  font-size: var(--alpaca-font-size-small);
+  line-height: 16px;
+}
+
+body.wp-admin.alpaca-theme-fluent .components-modal__frame.alpaca-details-modal :is(.alpaca-comment-form, .components-form-token-field__input-container, .alpaca-deadline-display) {
+  border: var(--alpaca-border-width) solid var(--alpaca-border-muted);
+  border-radius: var(--alpaca-radius-control);
+  color: var(--alpaca-ink);
+  background: var(--alpaca-paper);
+  box-shadow: none;
+}
+
+body.wp-admin.alpaca-theme-fluent .components-modal__frame.alpaca-details-modal :is(.components-input-control__input, .components-text-control__input, .components-form-token-field__input) {
+  color: var(--alpaca-ink);
+  background: var(--alpaca-paper);
+  box-shadow: none;
+}
+
+body.wp-admin.alpaca-theme-fluent .components-modal__frame.alpaca-details-modal #alpaca-comments .components-textarea-control__input, body.wp-admin.alpaca-theme-fluent .components-modal__frame.alpaca-details-modal .alpaca-details-grid__value {
+  font-size: var(--alpaca-font-size-body);
+  line-height: 20px;
+}
+
+body.wp-admin.alpaca-theme-fluent .components-modal__frame.alpaca-details-modal .alpaca-details-grid__label {
+  color: var(--alpaca-text-muted);
+  font-size: var(--alpaca-font-size-label);
+  letter-spacing: normal;
+  text-transform: none;
+  font-weight: 600;
+  line-height: 16px;
+}
+
+body.wp-admin.alpaca-theme-fluent .components-modal__frame.alpaca-details-modal :is(.components-input-control__container, .components-form-token-field__input-container):focus-within {
+  border-color: var(--alpaca-accent);
+  outline: 2px solid var(--alpaca-accent);
+  outline-offset: 1px;
+  box-shadow: none;
+}
+
+body.wp-admin.alpaca-theme-fluent .components-modal__frame.alpaca-details-modal .alpaca-subissues-text-control textarea {
+  box-shadow: none;
+  font-size: var(--alpaca-font-size-body);
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding-block: 6px;
+  line-height: 20px;
+}
+
+body.wp-admin.alpaca-theme-fluent .components-modal__frame.alpaca-details-modal .alpaca-subissues-text-control textarea:focus {
+  box-shadow: none;
+  border: 0;
+  outline: none;
+}
+
+body.wp-admin.alpaca-theme-fluent .components-modal__frame.alpaca-details-modal .alpaca-subissues-block .alpaca-subissues-main .alpaca-subissues-text-control textarea:focus-visible {
+  box-shadow: inset 0 -2px 0 var(--alpaca-accent);
+  outline: none;
+}
+
+body.wp-admin.alpaca-theme-fluent .components-modal__frame.alpaca-details-modal .alpaca-subissues-main.alpaca-subissues-add-row .alpaca-subissues-text-control textarea {
+  padding-inline-start: 4px;
+}
+
+body.wp-admin.alpaca-theme-fluent .components-modal__frame.alpaca-details-modal .alpaca-subissues-block .alpaca-subissues-checkbox-placeholder {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  width: 24px;
+  min-width: 24px;
+  height: 24px;
+}
+
+body.wp-admin.alpaca-theme-fluent .components-modal__frame.alpaca-details-modal .alpaca-subissues-block .alpaca-subissues-checkbox-placeholder:after {
+  box-sizing: border-box;
+  border: var(--alpaca-border-width) solid var(--alpaca-border-muted);
+  border-radius: var(--alpaca-radius-sm);
+  background: var(--alpaca-paper);
+  content: "";
+  width: 16px;
+  height: 16px;
+}
+
+body.wp-admin.alpaca-theme-fluent .components-modal__frame.alpaca-details-modal .alpaca-subissues-block .components-checkbox-control__input-container {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  width: 24px;
+  min-width: 24px;
+  height: 24px;
+  padding: 0;
+}
+
+body.wp-admin.alpaca-theme-fluent .components-modal__frame.alpaca-details-modal .alpaca-subissues-block .components-checkbox-control__input[type="checkbox"] {
+  border: var(--alpaca-border-width) solid var(--alpaca-border-muted);
+  border-radius: var(--alpaca-radius-sm);
+  background: var(--alpaca-paper);
+  --wp-components-color-accent: var(--alpaca-accent);
+  width: 16px;
+  min-width: 16px;
+  height: 16px;
+  margin: 0;
+}
+
+body.wp-admin.alpaca-theme-fluent .components-modal__frame.alpaca-details-modal .alpaca-subissues-block .components-checkbox-control__input[type="checkbox"]:checked {
+  border-color: var(--alpaca-accent);
+  background-color: var(--alpaca-accent);
+}
+
+body.wp-admin.alpaca-theme-fluent .components-modal__frame.alpaca-details-modal .alpaca-subissues-block .components-checkbox-control__input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--alpaca-accent);
+  outline-offset: 2px;
+}
+
+body.wp-admin.alpaca-theme-fluent .components-modal__frame.alpaca-details-modal :is(.alpaca-comment-form, .components-form-token-field__input-container) {
+  border-color: var(--alpaca-border-muted);
+  border-radius: var(--alpaca-radius-control);
+}
+
+body.wp-admin.alpaca-theme-fluent .components-modal__frame.alpaca-details-modal .components-button {
+  border-color: var(--alpaca-border-muted);
+  border-radius: var(--alpaca-radius-control);
+  box-shadow: none;
+  font-weight: 500;
+  transition: background-color .14s, border-color .14s, color .14s;
+}
+
+body.wp-admin.alpaca-theme-fluent .components-modal__frame.alpaca-details-modal .components-button:hover:not(.is-primary, .is-destructive, .is-active, :disabled, [aria-disabled="true"]) {
+  border-color: var(--alpaca-border-muted);
+  color: var(--alpaca-ink);
+  background: var(--alpaca-dark-accent);
+  box-shadow: none;
+}
+
+body.wp-admin.alpaca-theme-fluent .components-modal__frame.alpaca-details-modal .alpaca-deadline-control button[aria-label="Clear deadline"] {
+  width: 36px;
+  min-width: 36px;
+  height: 36px;
+  min-height: 36px;
+  padding: 0;
+}
+
+body.wp-admin.alpaca-theme-fluent .components-modal__frame.alpaca-details-modal .alpaca-deadline-control button[aria-label="Clear deadline"] .dashicon {
+  box-sizing: border-box;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+}
+
+body.wp-admin.alpaca-theme-fluent .components-modal__frame.alpaca-details-modal .components-button.is-primary {
+  border: var(--alpaca-border-width) solid var(--alpaca-accent);
+  border-radius: var(--alpaca-radius-control);
+  color: var(--alpaca-text-on-accent);
+  background: var(--alpaca-accent);
+  box-shadow: none;
+  transition: background-color .14s, border-color .14s, color .14s;
+}
+
+body.wp-admin.alpaca-theme-fluent .components-modal__frame.alpaca-details-modal .components-button.is-primary:hover:not(:disabled, [aria-disabled="true"]), body.wp-admin.alpaca-theme-fluent .components-modal__frame.alpaca-details-modal .components-button.is-primary:active:not(:disabled, [aria-disabled="true"]) {
+  border-color: var(--alpaca-accent-hover);
+  color: var(--alpaca-text-on-accent);
+  background: var(--alpaca-accent-hover);
+  box-shadow: none;
+}
+
+body.wp-admin.alpaca-theme-fluent .components-modal__frame.alpaca-details-modal .components-button.is-primary:focus-visible {
+  outline: 2px solid var(--alpaca-accent);
+  outline-offset: 2px;
+}
+
+body.wp-admin.alpaca-theme-fluent .components-modal__frame.alpaca-details-modal .components-button.is-secondary {
+  border: var(--alpaca-border-width) solid var(--alpaca-border-muted);
+  border-radius: var(--alpaca-radius-control);
+  color: var(--alpaca-ink);
+  background: var(--alpaca-dark-surface);
+  box-shadow: none;
+  transition: background-color .14s, border-color .14s, color .14s;
+}
+
+body.wp-admin.alpaca-theme-fluent .components-modal__frame.alpaca-details-modal .components-button.is-secondary:hover:not(:disabled, [aria-disabled="true"]), body.wp-admin.alpaca-theme-fluent .components-modal__frame.alpaca-details-modal .components-button.is-secondary:active:not(:disabled, [aria-disabled="true"]) {
+  border-color: var(--alpaca-border-muted);
+  color: var(--alpaca-ink);
+  background: var(--alpaca-dark-accent);
+  box-shadow: none;
+}
+
+body.wp-admin.alpaca-theme-fluent .components-modal__frame.alpaca-details-modal .components-button.is-secondary:focus-visible {
+  outline: 2px solid var(--alpaca-accent);
+  outline-offset: 2px;
+}
+
+body.wp-admin.alpaca-theme-fluent .components-modal__frame.alpaca-details-modal .components-button.is-tertiary {
+  border-radius: var(--alpaca-radius-control);
+  color: var(--alpaca-ink);
+  box-shadow: none;
+  background: none;
+  border: 0;
+  transition: color .14s;
+}
+
+body.wp-admin.alpaca-theme-fluent .components-modal__frame.alpaca-details-modal .components-button.is-tertiary:hover:not(:disabled, [aria-disabled="true"]), body.wp-admin.alpaca-theme-fluent .components-modal__frame.alpaca-details-modal .components-button.is-tertiary:active:not(:disabled, [aria-disabled="true"]) {
+  color: var(--alpaca-accent);
+  box-shadow: none;
+  background: none;
+}
+
+body.wp-admin.alpaca-theme-fluent .components-modal__frame.alpaca-details-modal .components-button.is-tertiary:focus-visible {
+  outline: 2px solid var(--alpaca-accent);
+  outline-offset: 2px;
+}

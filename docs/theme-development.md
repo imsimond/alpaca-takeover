@@ -1,6 +1,6 @@
 # Theme Development
 
-Alpaca Takeover keeps its overall administration layout and component placement fixed. Themes may vary presentation and component sizing, spacing, and dimensions, but should not reposition components or change the overall layout. The selected theme is site-wide, and each theme supplies one fixed color mode. Camelid and Material 3 are light; Othello is dark.
+Alpaca Takeover keeps its overall administration layout and component placement fixed. Themes may vary presentation and component sizing, spacing, and dimensions, but should not reposition components or change the overall layout. The selected theme is site-wide. Camelid, Geranium, and Material are light; Othello is dark. Fluent defaults to light and offers a per-browser light/dark switch whose preference is stored in `localStorage`.
 
 ## Register a Theme
 
@@ -40,6 +40,8 @@ The shared `_mixins.scss` file provides `admin-theme-tokens()` for a base token 
   }
 }
 ```
+
+The Fluent theme registers a curated, contrast-checked subset of Fluent shared colors for the label manager through the existing `alpaca.label_color_options` filter.
 
 Use the button helpers to keep primary, secondary, and tertiary states consistent while using the active theme's tokens. `button-variants()` applies the recipes to Gutenberg's `.is-primary`, `.is-secondary`, and `.is-tertiary` button classes. Include it only in the component scope the theme intends to style. `button-primary()`, `button-secondary()`, and `button-tertiary()` can be included directly for custom controls; each accepts an optional border radius, defaulting to `--alpaca-radius-control`.
 

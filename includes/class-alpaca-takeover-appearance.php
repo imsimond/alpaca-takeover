@@ -55,6 +55,7 @@ final class Alpaca_Takeover_Appearance {
 		add_filter( 'admin_body_class', array( $appearance, 'add_body_classes' ) );
 		add_action( 'admin_enqueue_scripts', array( $appearance, 'enqueue_appearance_script' ), 5 );
 		add_action( 'admin_enqueue_scripts', array( $appearance, 'enqueue_geranium_script' ), 5 );
+		add_action( 'admin_enqueue_scripts', array( $appearance, 'enqueue_fluent_script' ), 5 );
 		add_action( 'admin_enqueue_scripts', array( $appearance, 'enqueue_theme_styles' ), 20 );
 	}
 
@@ -342,6 +343,30 @@ final class Alpaca_Takeover_Appearance {
 			array( 'wp-element', 'wp-hooks' ),
 			$script_version,
 			true
+		);
+	}
+
+	/**
+	 * Enqueue Fluent behavior before Alpaca renders admin screens.
+	 *
+	 * @return void
+	 */
+	public function enqueue_fluent_script() {
+		if ( is_network_admin() || 'fluent' !== self::get_selected_theme_id() ) {
+			return;
+		}
+
+		$plugin_directory = dirname( __DIR__ );
+		$plugin_file      = $plugin_directory . '/alpaca-takeover.php';
+		$script_file      = $plugin_directory . '/assets/js/themes/fluent.js';
+		$script_version   = file_exists( $script_file ) ? (string) filemtime( $script_file ) : null;
+
+		wp_enqueue_script(
+			'alpaca-takeover-theme-fluent',
+			plugin_dir_url( $plugin_file ) . 'assets/js/themes/fluent.js',
+			array( 'wp-hooks', 'wp-i18n' ),
+			$script_version,
+			false
 		);
 	}
 
@@ -705,6 +730,11 @@ final class Alpaca_Takeover_Appearance {
 			'material' => array(
 				'label'      => __( 'Material', 'alpaca-takeover' ),
 				'stylesheet' => $theme_url . 'material.css',
+				'mode'       => 'light',
+			),
+			'fluent' => array(
+				'label'      => __( 'Fluent', 'alpaca-takeover' ),
+				'stylesheet' => $theme_url . 'fluent.css',
 				'mode'       => 'light',
 			),
 			'othello' => array(
