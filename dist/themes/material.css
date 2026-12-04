@@ -123,6 +123,7 @@ body.toplevel_page_project-board.alpaca-theme-material #alpaca-add-issue {
 
 body.wp-admin.alpaca-theme-material .components-modal__frame.alpaca-details-modal .alpaca-issue-tabs .components-tab-panel__tabs {
   border-bottom-color: var(--alpaca-border-muted);
+  margin-block-start: 24px;
 }
 
 body.wp-admin.alpaca-theme-material .components-modal__frame.alpaca-details-modal .alpaca-issue-tabs .components-tab-panel__tabs-item:not(.is-active) {

@@ -371,15 +371,20 @@ final class Alpaca_Takeover_Featured_Image {
 			return;
 		}
 
-		$plugin_directory = dirname( __DIR__ );
-		$plugin_file      = $plugin_directory . '/alpaca-takeover.php';
-		$script_file      = $plugin_directory . '/assets/js/featured-image.js';
-		$style_file       = $plugin_directory . '/assets/css/featured-image.css';
+		$plugin_directory   = dirname( __DIR__ );
+		$plugin_file        = $plugin_directory . '/alpaca-takeover.php';
+		$script_file        = $plugin_directory . '/assets/js/featured-image.js';
+		$style_file         = $plugin_directory . '/assets/css/featured-image.css';
+		$style_dependencies = array( 'alpaca-takeover-admin' );
+
+		if ( Alpaca_Takeover_Appearance::is_theme_disabled_for_current_request() ) {
+			$style_dependencies = array();
+		}
 
 		wp_enqueue_style(
 			'alpaca-takeover-featured-image',
 			plugin_dir_url( $plugin_file ) . 'assets/css/featured-image.css',
-			array( 'alpaca-takeover-admin' ),
+			$style_dependencies,
 			file_exists( $style_file ) ? (string) filemtime( $style_file ) : '0.1.0'
 		);
 

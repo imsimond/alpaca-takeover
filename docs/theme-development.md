@@ -77,3 +77,9 @@ add_filter(
 ```
 
 Theme IDs are sanitized before use. An invalid forced ID does not override the site's selected theme. Theme stylesheets may set presentation custom properties and theme-specific sizing, spacing, and dimensions. Do not override component positioning or the overall layout owned by Takeover.
+
+## Preview Themes
+
+Administrators can append `&theme=<theme-id>` to a Project Board URL to preview a registered theme without changing the saved theme. A valid forced theme takes precedence over a registered theme ID in the query string.
+
+Append `&theme=none` or `&theme=false` to disable Takeover's visual styling, admin-bar customizations, and custom admin-navigation disclosure for that request, restoring the default WordPress admin appearance. This temporary opt-out is limited to administrators on Project Board screens, does not change the saved theme, and takes precedence over a forced theme for that request. It does not bypass Takeover's access controls or admin-screen restrictions.

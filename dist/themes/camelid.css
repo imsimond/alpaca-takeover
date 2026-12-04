@@ -72,6 +72,10 @@ body.wp-admin.alpaca-theme-camelid .alpaca-deadline-popover .components-popover_
   background: var(--alpaca-surface);
 }
 
+body.wp-admin.alpaca-theme-camelid .components-modal__frame.alpaca-details-modal .alpaca-issue-tabs .components-tab-panel__tabs {
+  margin-block-start: 24px;
+}
+
 body.wp-admin.alpaca-theme-camelid .components-modal__frame.alpaca-details-modal .alpaca-deadline-control button[aria-label="Clear deadline"] {
   box-shadow: none;
   color: var(--alpaca-danger);

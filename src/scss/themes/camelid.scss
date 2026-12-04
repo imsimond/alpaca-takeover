@@ -68,6 +68,10 @@
   }
 
   .components-modal__frame.alpaca-details-modal {
+    .alpaca-issue-tabs .components-tab-panel__tabs {
+      margin-block-start: 24px;
+    }
+
     .alpaca-deadline-control {
       button[aria-label="Clear deadline"] {
         @include borderless-transparent;

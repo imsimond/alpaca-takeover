@@ -449,6 +449,10 @@ final class Alpaca_Takeover {
 	 * @return void
 	 */
 	public function replace_wordpress_logo( $admin_bar ) {
+		if ( Alpaca_Takeover_Appearance::is_theme_disabled_for_current_request() ) {
+			return;
+		}
+
 		$plugin_directory = dirname( __DIR__ );
 		$plugin_file      = $plugin_directory . '/alpaca-takeover.php';
 		$custom_logo_id   = (int) get_theme_mod( 'custom_logo' );
@@ -486,7 +490,10 @@ final class Alpaca_Takeover {
 	 * @return void
 	 */
 	public function enqueue_admin_bar_styles() {
-		if ( ! is_admin_bar_showing() ) {
+		if (
+			! is_admin_bar_showing() ||
+			Alpaca_Takeover_Appearance::is_theme_disabled_for_current_request()
+		) {
 			return;
 		}
 
@@ -509,7 +516,10 @@ final class Alpaca_Takeover {
 	 * @return void
 	 */
 	public function enqueue_admin_styles() {
-		if ( is_network_admin() ) {
+		if (
+			is_network_admin() ||
+			Alpaca_Takeover_Appearance::is_theme_disabled_for_current_request()
+		) {
 			return;
 		}
 
@@ -539,7 +549,10 @@ final class Alpaca_Takeover {
 	 * @return void
 	 */
 	public function enqueue_admin_navigation_script() {
-		if ( is_network_admin() ) {
+		if (
+			is_network_admin() ||
+			Alpaca_Takeover_Appearance::is_theme_disabled_for_current_request()
+		) {
 			return;
 		}
 
@@ -564,6 +577,10 @@ final class Alpaca_Takeover {
 	 * @return void
 	 */
 	public function remove_admin_bar_content_links( $admin_bar ) {
+		if ( Alpaca_Takeover_Appearance::is_theme_disabled_for_current_request() ) {
+			return;
+		}
+
 		$node_ids = array( 'comments', 'new-content', 'view-site', 'site-name', 'command-palette' );
 
 		foreach ( $node_ids as $node_id ) {

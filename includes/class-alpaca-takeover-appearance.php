@@ -242,7 +242,7 @@ final class Alpaca_Takeover_Appearance {
 	 * @return string Updated body classes.
 	 */
 	public function add_body_classes( $classes ) {
-		if ( is_network_admin() ) {
+		if ( is_network_admin() || self::is_theme_disabled_for_current_request() ) {
 			return $classes;
 		}
 
@@ -265,13 +265,33 @@ final class Alpaca_Takeover_Appearance {
 	}
 
 	/**
+	 * Check whether the current Project Board request opts out of Takeover appearance.
+	 *
+	 * @return bool Whether Takeover appearance is disabled for this request.
+	 */
+	public static function is_theme_disabled_for_current_request() {
+		if ( is_network_admin() ) {
+			return false;
+		}
+
+		$requested = self::get_requested_theme_id();
+
+		return in_array( $requested, array( 'none', 'false' ), true );
+	}
+
+	/**
 	 * Enqueue the Configure Appearance tab before Alpaca's settings bundle.
 	 *
 	 * @param string $hook_suffix Current admin page hook suffix.
 	 * @return void
 	 */
 	public function enqueue_appearance_script( $hook_suffix ) {
-		if ( is_network_admin() || 'project-board_page_alpaca-settings' !== $hook_suffix || self::is_theme_forced() ) {
+		if (
+			is_network_admin() ||
+			self::is_theme_disabled_for_current_request() ||
+			'project-board_page_alpaca-settings' !== $hook_suffix ||
+			self::is_theme_forced()
+		) {
 			return;
 		}
 
@@ -332,7 +352,7 @@ final class Alpaca_Takeover_Appearance {
 	 * @return void
 	 */
 	public function enqueue_theme_styles( $hook_suffix ) {
-		if ( is_network_admin() ) {
+		if ( is_network_admin() || self::is_theme_disabled_for_current_request() ) {
 			return;
 		}
 
@@ -485,9 +505,13 @@ final class Alpaca_Takeover_Appearance {
 	/**
 	 * Return the selected theme, honoring a valid forced-theme filter.
 	 *
-	 * @return string Theme identifier.
+	 * @return string Theme identifier, or an empty string when appearance is disabled.
 	 */
 	private static function get_selected_theme_id() {
+		if ( self::is_theme_disabled_for_current_request() ) {
+			return '';
+		}
+
 		$themes = self::get_themes();
 		$forced = sanitize_key( (string) apply_filters( 'alpaca_takeover_forced_theme', '' ) );
 
@@ -495,28 +519,53 @@ final class Alpaca_Takeover_Appearance {
 			return $forced;
 		}
 
-		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		$requested = self::get_requested_theme_id();
 
-		if (
-			current_user_can( 'manage_options' ) &&
-			isset( $_GET['theme'] ) &&
-			is_string( $_GET['theme'] ) &&
-			$screen &&
-			(
-				'toplevel_page_project-board' === $screen->id ||
-				0 === strpos( $screen->id, 'project-board_page_' )
-			)
-		) {
-			$requested = sanitize_key( wp_unslash( $_GET['theme'] ) );
-
-			if ( isset( $themes[ $requested ] ) ) {
-				return $requested;
-			}
+		if ( isset( $themes[ $requested ] ) ) {
+			return $requested;
 		}
 
 		$selected = sanitize_key( (string) get_option( self::THEME_OPTION, self::DEFAULT_THEME ) );
 
 		return isset( $themes[ $selected ] ) ? $selected : self::DEFAULT_THEME;
+	}
+
+	/**
+	 * Return the requested theme ID on an authorized Project Board screen.
+	 *
+	 * @return string Sanitized requested theme ID, or an empty string if none is available.
+	 */
+	private static function get_requested_theme_id() {
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- This read-only parameter only previews appearance and never changes saved settings.
+		if (
+			! current_user_can( 'manage_options' ) ||
+			! isset( $_GET['theme'] ) ||
+			! is_string( $_GET['theme'] ) ||
+			! self::is_project_board_screen()
+		) {
+			return '';
+		}
+
+		$requested = sanitize_key( wp_unslash( $_GET['theme'] ) );
+		// phpcs:enable WordPress.Security.NonceVerification.Recommended
+
+		return $requested;
+	}
+
+	/**
+	 * Check whether the current admin screen belongs to Project Board.
+	 *
+	 * @return bool Whether the current screen is Project Board or one of its pages.
+	 */
+	private static function is_project_board_screen() {
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+
+		if ( ! $screen ) {
+			return false;
+		}
+
+		return 'toplevel_page_project-board' === $screen->id ||
+			0 === strpos( $screen->id, 'project-board_page_' );
 	}
 
 	/**

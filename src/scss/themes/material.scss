@@ -100,6 +100,7 @@
     .alpaca-issue-tabs {
       .components-tab-panel__tabs {
         border-bottom-color: var(--alpaca-border-muted);
+        margin-block-start: 24px;
       }
 
       .components-tab-panel__tabs-item:not(.is-active) {

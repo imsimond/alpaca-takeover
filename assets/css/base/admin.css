@@ -1213,9 +1213,8 @@ body.wp-admin
   .alpaca-subissues-text-control
   textarea {
   min-height: 32px;
-  padding-block: 4px;
+  padding-block: 7px;
   padding-inline: 8px;
-  border: 1px solid var(--alpaca-border-muted);
   border-radius: var(--alpaca-radius-sm);
   background: var(--alpaca-surface);
   line-height: 1.25;
@@ -1223,11 +1222,12 @@ body.wp-admin
 
 body.wp-admin
   .components-modal__frame.alpaca-details-modal
+  .alpaca-subissues-block
+  .alpaca-subissues-main
   .alpaca-subissues-text-control
   textarea:focus {
-  border-color: var(--alpaca-ink);
-  box-shadow: 0 0 0 2px var(--alpaca-accent);
-  outline: 0;
+  box-shadow: none;
+  outline: none;
 }
 
 body.wp-admin
