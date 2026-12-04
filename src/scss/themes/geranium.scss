@@ -1,5 +1,30 @@
 @use "mixins" as *;
 
+$geranium-dark-tokens: (
+  ink: #b6c2cf,
+  chrome-surface: #161a1d,
+  line: #3d484f,
+  paper: #1d2125,
+  surface: #22272b,
+  dark-surface: #22272b,
+  dark-accent: #2c333a,
+  text-on-dark: #b6c2cf,
+  text-on-accent: #1d2125,
+  text-muted: #9fadbc,
+  border-muted: #3d484f,
+  accent: #579dff,
+  accent-hover: #85b8ff,
+  danger: #f87168,
+  danger-strong: #f87168,
+  danger-surface: #42221f,
+  danger-border: #7e3430,
+  icon-muted: #9fadbc,
+  shadow-color: #0e1114,
+  shadow-opacity: 40%,
+  columnbg: #161a1d,
+  color-scheme: dark,
+);
+
 @include admin-theme-tokens(
   "geranium",
   (
@@ -33,6 +58,8 @@
     color-scheme: light,
   )
 );
+
+@include admin-theme-dark-tokens("geranium", $geranium-dark-tokens);
 
 @include board-theme("geranium") {
   @include light-theme {

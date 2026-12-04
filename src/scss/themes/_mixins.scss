@@ -227,3 +227,17 @@
     }
   }
 }
+
+@mixin admin-theme-dark-tokens($theme-id, $tokens) {
+  @include admin-theme($theme-id) {
+    @include dark-theme {
+      @include alpaca-tokens($tokens);
+    }
+  }
+
+  html[data-alpaca-theme-mode="dark"] {
+    @include admin-theme($theme-id) {
+      @include alpaca-tokens($tokens);
+    }
+  }
+}

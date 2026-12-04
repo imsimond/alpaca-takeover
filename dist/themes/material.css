@@ -49,6 +49,31 @@ body.wp-admin.alpaca-theme-material.alpaca-mode-light {
   --alpaca-color-scheme: light;
 }
 
+body.wp-admin.alpaca-theme-material.alpaca-mode-dark, html[data-alpaca-theme-mode="dark"] body.wp-admin.alpaca-theme-material {
+  --alpaca-ink: #e8eaed;
+  --alpaca-chrome-surface: #202124;
+  --alpaca-line: #5f6368;
+  --alpaca-paper: #202124;
+  --alpaca-surface: #292a2d;
+  --alpaca-dark-surface: #303134;
+  --alpaca-dark-accent: #3c4043;
+  --alpaca-text-on-dark: #e8eaed;
+  --alpaca-text-on-accent: #202124;
+  --alpaca-text-muted: #9aa0a6;
+  --alpaca-border-muted: #5f6368;
+  --alpaca-accent: #8ab4f8;
+  --alpaca-accent-hover: #aecbfa;
+  --alpaca-danger: #f28b82;
+  --alpaca-danger-strong: #f28b82;
+  --alpaca-danger-surface: #3c1f1f;
+  --alpaca-danger-border: #5f3333;
+  --alpaca-icon-muted: #9aa0a6;
+  --alpaca-shadow-color: #000;
+  --alpaca-shadow-opacity: 30%;
+  --alpaca-columnbg: #202124;
+  --alpaca-color-scheme: dark;
+}
+
 body.toplevel_page_project-board.alpaca-theme-material.alpaca-mode-light #project-board .alpaca-board-canvas.alpaca-focus-on-column-enabled {
   --alpaca-column-focus-backdrop: color-mix(in srgb,
     var(--alpaca-paper) 60%,
@@ -71,20 +96,20 @@ body.wp-admin.alpaca-theme-material.alpaca-mode-light #wpadminbar > #wp-toolbar 
   background-color: var(--alpaca-dark-accent);
 }
 
-body.wp-admin.alpaca-theme-material #adminmenuwrap {
-  box-sizing: border-box;
-  border-bottom: var(--alpaca-border-width) solid var(--alpaca-border-muted);
-  background: linear-gradient(180deg, var(--alpaca-paper) 0%, var(--alpaca-chrome-surface) 100%);
-}
-
-body.wp-admin.alpaca-theme-material #adminmenu li.wp-has-current-submenu > a.wp-has-current-submenu, body.wp-admin.alpaca-theme-material #adminmenu li.wp-has-current-submenu > a.wp-has-current-submenu:is(:hover, :focus) {
+body.wp-admin.alpaca-theme-material.alpaca-mode-light #adminmenu li.wp-has-current-submenu > a.wp-has-current-submenu, body.wp-admin.alpaca-theme-material.alpaca-mode-light #adminmenu li.wp-has-current-submenu > a.wp-has-current-submenu:is(:hover, :focus) {
   color: #174ea6;
   box-shadow: none;
   background: #e8f0fe;
 }
 
-body.wp-admin.alpaca-theme-material #adminmenu li.wp-has-current-submenu > a.wp-has-current-submenu .wp-menu-image:before {
+body.wp-admin.alpaca-theme-material.alpaca-mode-light #adminmenu li.wp-has-current-submenu > a.wp-has-current-submenu .wp-menu-image:before {
   color: #174ea6;
+}
+
+body.wp-admin.alpaca-theme-material #adminmenuwrap {
+  box-sizing: border-box;
+  border-bottom: var(--alpaca-border-width) solid var(--alpaca-border-muted);
+  background: linear-gradient(180deg, var(--alpaca-paper) 0%, var(--alpaca-chrome-surface) 100%);
 }
 
 body.toplevel_page_project-board.alpaca-theme-material #alpaca-add-issue {

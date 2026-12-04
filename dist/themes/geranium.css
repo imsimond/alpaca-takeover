@@ -47,6 +47,31 @@ body.wp-admin.alpaca-theme-geranium.alpaca-mode-light {
   --alpaca-color-scheme: light;
 }
 
+body.wp-admin.alpaca-theme-geranium.alpaca-mode-dark, html[data-alpaca-theme-mode="dark"] body.wp-admin.alpaca-theme-geranium {
+  --alpaca-ink: #b6c2cf;
+  --alpaca-chrome-surface: #161a1d;
+  --alpaca-line: #3d484f;
+  --alpaca-paper: #1d2125;
+  --alpaca-surface: #22272b;
+  --alpaca-dark-surface: #22272b;
+  --alpaca-dark-accent: #2c333a;
+  --alpaca-text-on-dark: #b6c2cf;
+  --alpaca-text-on-accent: #1d2125;
+  --alpaca-text-muted: #9fadbc;
+  --alpaca-border-muted: #3d484f;
+  --alpaca-accent: #579dff;
+  --alpaca-accent-hover: #85b8ff;
+  --alpaca-danger: #f87168;
+  --alpaca-danger-strong: #f87168;
+  --alpaca-danger-surface: #42221f;
+  --alpaca-danger-border: #7e3430;
+  --alpaca-icon-muted: #9fadbc;
+  --alpaca-shadow-color: #0e1114;
+  --alpaca-shadow-opacity: 40%;
+  --alpaca-columnbg: #161a1d;
+  --alpaca-color-scheme: dark;
+}
+
 body.toplevel_page_project-board.alpaca-theme-geranium.alpaca-mode-light #project-board .alpaca-container:nth-child(3n+2), body.toplevel_page_project-board.alpaca-theme-geranium.alpaca-mode-light #project-board .alpaca-container:nth-child(3n) {
   --alpaca-columnbg: #f4f5f7;
 }

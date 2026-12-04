@@ -54,6 +54,7 @@ final class Alpaca_Takeover_Appearance {
 		add_action( 'rest_api_init', array( $appearance, 'register_rest_routes' ) );
 		add_filter( 'admin_body_class', array( $appearance, 'add_body_classes' ) );
 		add_action( 'admin_enqueue_scripts', array( $appearance, 'enqueue_appearance_script' ), 5 );
+		add_action( 'admin_enqueue_scripts', array( $appearance, 'enqueue_mode_toggle_script' ), 5 );
 		add_action( 'admin_enqueue_scripts', array( $appearance, 'enqueue_geranium_script' ), 5 );
 		add_action( 'admin_enqueue_scripts', array( $appearance, 'enqueue_fluent_script' ), 5 );
 		add_action( 'admin_enqueue_scripts', array( $appearance, 'enqueue_theme_styles' ), 20 );
@@ -323,6 +324,45 @@ final class Alpaca_Takeover_Appearance {
 	}
 
 	/**
+	 * Enqueue the reusable color-mode control for supported themes.
+	 *
+	 * @return void
+	 */
+	public function enqueue_mode_toggle_script() {
+		if ( is_network_admin() ) {
+			return;
+		}
+
+		$theme_id         = self::get_selected_theme_id();
+		$supported_themes = array( 'fluent', 'material', 'geranium' );
+
+		if ( ! in_array( $theme_id, $supported_themes, true ) ) {
+			return;
+		}
+
+		$plugin_directory = dirname( __DIR__ );
+		$plugin_file      = $plugin_directory . '/alpaca-takeover.php';
+		$script_file      = $plugin_directory . '/assets/js/themes/mode-toggle.js';
+		$script_version   = file_exists( $script_file ) ? (string) filemtime( $script_file ) : null;
+
+		wp_enqueue_script(
+			'alpaca-takeover-mode-toggle',
+			plugin_dir_url( $plugin_file ) . 'assets/js/themes/mode-toggle.js',
+			array( 'wp-i18n' ),
+			$script_version,
+			false
+		);
+
+		wp_localize_script(
+			'alpaca-takeover-mode-toggle',
+			'alpacaTakeoverModeToggleSettings',
+			array(
+				'theme' => $theme_id,
+			)
+		);
+	}
+
+	/**
 	 * Enqueue Geranium card behavior before Alpaca renders the board.
 	 *
 	 * @return void
@@ -364,7 +404,7 @@ final class Alpaca_Takeover_Appearance {
 		wp_enqueue_script(
 			'alpaca-takeover-theme-fluent',
 			plugin_dir_url( $plugin_file ) . 'assets/js/themes/fluent.js',
-			array( 'wp-hooks', 'wp-i18n' ),
+			array( 'wp-hooks' ),
 			$script_version,
 			false
 		);

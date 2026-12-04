@@ -84,7 +84,8 @@ $fluent-dark-tokens: (
   }
 }
 
-html[data-alpaca-fluent-mode="dark"] body.wp-admin.alpaca-theme-fluent {
+html[data-alpaca-fluent-mode="dark"] body.wp-admin.alpaca-theme-fluent,
+html[data-alpaca-theme-mode="dark"] body.wp-admin.alpaca-theme-fluent {
   @include alpaca-tokens($fluent-dark-tokens);
 }
 
@@ -562,126 +563,6 @@ body.wp-admin.alpaca-mode-dark.toplevel_page_project-board.alpaca-theme-fluent
   }
 
   @include underlined-tabs;
-
-  @media (min-width: 782.01px) {
-    #adminmenu > #alpaca-utility-menu {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    #adminmenu .alpaca-fluent-mode-toggle__label {
-      display: none;
-    }
-  }
-
-  #adminmenu #alpaca-fluent-mode-toggle {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-sizing: border-box;
-    width: 80px;
-    min-width: 80px;
-    height: 44px;
-    min-height: 44px;
-    margin: 0;
-    padding: 0;
-    border: 0;
-    border-radius: var(--alpaca-radius-md);
-    color: var(--alpaca-text-muted);
-    background: transparent;
-    box-shadow: none;
-    cursor: pointer;
-    @include transition(color, background-color);
-
-    &:hover {
-      color: var(--alpaca-ink);
-      background: var(--alpaca-dark-accent);
-    }
-
-    &:focus:not(:focus-visible) {
-      outline: none;
-      box-shadow: none;
-    }
-
-    &:focus-visible {
-      @include focus-ring(2px);
-    }
-
-    &[aria-checked="true"] .alpaca-fluent-mode-toggle__track {
-      border-color: var(--alpaca-accent);
-      background: var(--alpaca-accent);
-    }
-
-    &[aria-checked="true"] .alpaca-fluent-mode-toggle__thumb {
-      inset-inline-start: calc(100% - 14px);
-      background: var(--alpaca-text-on-accent);
-    }
-  }
-
-  .alpaca-fluent-mode-toggle__label {
-    display: none;
-  }
-
-  .alpaca-fluent-mode-toggle__control {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-  }
-
-  .alpaca-fluent-mode-toggle__icon {
-    display: block;
-    flex: 0 0 14px;
-    width: 14px;
-    height: 14px;
-    color: var(--alpaca-text-muted);
-    @include transition(color);
-  }
-
-  #adminmenu #alpaca-fluent-mode-toggle:not([aria-checked="true"])
-    .alpaca-fluent-mode-toggle__icon--sun,
-  #adminmenu #alpaca-fluent-mode-toggle[aria-checked="true"]
-    .alpaca-fluent-mode-toggle__icon--moon {
-    color: var(--alpaca-accent);
-  }
-
-  .alpaca-fluent-mode-toggle__track {
-    position: relative;
-    display: block;
-    box-sizing: border-box;
-    width: 36px;
-    height: 20px;
-    border: 1px solid var(--alpaca-border-muted);
-    border-radius: 999px;
-    background: var(--alpaca-dark-surface);
-    @include transition(background-color, border-color);
-  }
-
-  .alpaca-fluent-mode-toggle__thumb {
-    position: absolute;
-    inset-block-start: 3px;
-    inset-inline-start: 3px;
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    background: var(--alpaca-text-muted);
-    @include transition(inset-inline-start, background-color);
-  }
-
-  @media (max-width: 782px) {
-    #adminmenu #alpaca-fluent-mode-toggle {
-      display: flex;
-      justify-content: space-between;
-      width: 100%;
-      min-width: 0;
-      padding: 8px 12px;
-      color: var(--alpaca-text-on-dark);
-    }
-
-    #adminmenu .alpaca-fluent-mode-toggle__label {
-      display: inline;
-    }
-  }
 
   .components-modal__frame.alpaca-details-modal {
     border-color: var(--alpaca-border-muted);

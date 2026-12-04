@@ -1,5 +1,30 @@
 @use "mixins" as *;
 
+$material-dark-tokens: (
+  ink: #e8eaed,
+  chrome-surface: #202124,
+  line: #5f6368,
+  paper: #202124,
+  surface: #292a2d,
+  dark-surface: #303134,
+  dark-accent: #3c4043,
+  text-on-dark: #e8eaed,
+  text-on-accent: #202124,
+  text-muted: #9aa0a6,
+  border-muted: #5f6368,
+  accent: #8ab4f8,
+  accent-hover: #aecbfa,
+  danger: #f28b82,
+  danger-strong: #f28b82,
+  danger-surface: #3c1f1f,
+  danger-border: #5f3333,
+  icon-muted: #9aa0a6,
+  shadow-color: #000000,
+  shadow-opacity: 30%,
+  columnbg: #202124,
+  color-scheme: dark,
+);
+
 @include admin-theme-tokens(
   "material",
   (
@@ -36,6 +61,8 @@
   )
 );
 
+@include admin-theme-dark-tokens("material", $material-dark-tokens);
+
 @include board-theme("material") {
   @include light-theme {
     #project-board .alpaca-board-canvas.alpaca-focus-on-column-enabled {
@@ -50,6 +77,21 @@
 
 @include admin-theme("material") {
   @include light-theme($admin-bar: true) {
+    #adminmenu li.wp-has-current-submenu > a.wp-has-current-submenu {
+      color: #174ea6;
+      background: #e8f0fe;
+      box-shadow: none;
+
+      &:is(:hover, :focus) {
+        color: #174ea6;
+        background: #e8f0fe;
+        box-shadow: none;
+      }
+
+      .wp-menu-image::before {
+        color: #174ea6;
+      }
+    }
   }
 
   #adminmenuwrap {
@@ -62,21 +104,6 @@
     );
   }
 
-  #adminmenu li.wp-has-current-submenu > a.wp-has-current-submenu {
-    color: #174ea6;
-    background: #e8f0fe;
-    box-shadow: none;
-
-    &:is(:hover, :focus) {
-      color: #174ea6;
-      background: #e8f0fe;
-      box-shadow: none;
-    }
-
-    .wp-menu-image::before {
-      color: #174ea6;
-    }
-  }
 }
 
 @include board-theme("material") {
