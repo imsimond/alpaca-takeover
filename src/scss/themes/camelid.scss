@@ -49,6 +49,13 @@
 }
 
 @include admin-theme("camelid") {
+  .components-dropdown__content:has(
+      .components-menu-item__button.is-destructive
+    )
+    .components-menu-item__button.is-destructive {
+    color: var(--alpaca-accent-hover);
+  }
+
   .button:not(.button-link):hover:not(:disabled):not(.button-primary):not(
       .delete
     ),
