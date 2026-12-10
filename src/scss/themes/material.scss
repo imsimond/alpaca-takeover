@@ -75,6 +75,73 @@ $material-dark-tokens: (
   }
 }
 
+@include board-theme("material") {
+  #project-board-controls {
+    .alpaca-board-control {
+      border-radius: var(--alpaca-radius-control);
+      border-color: var(--alpaca-border-muted);
+      color: var(--alpaca-ink);
+      background: var(--alpaca-paper);
+      box-shadow: none;
+      font-weight: 500;
+
+      &:is(:hover, .is-open) {
+        border-color: var(--alpaca-accent);
+        background: var(--alpaca-surface);
+      }
+
+      &:focus-visible,
+      &:focus-within {
+        @include focus-ring(2px);
+      }
+    }
+
+    .alpaca-board-filter-control.is-active-filter {
+      border-color: color-mix(
+        in srgb,
+        var(--alpaca-accent) 48%,
+        var(--alpaca-border-muted)
+      );
+      background: color-mix(
+        in srgb,
+        var(--alpaca-accent) 8%,
+        var(--alpaca-paper)
+      );
+    }
+
+    .alpaca-board-filter-control.is-active-filter
+      .alpaca-filter-control-trigger {
+      border: 0;
+      border-radius: 0;
+      color: inherit;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .alpaca-filter-control-option {
+      color: var(--alpaca-ink);
+      background: transparent;
+    }
+
+    .alpaca-filter-control-option:is(
+      :hover,
+      :focus-visible,
+      [aria-selected="true"]
+    ) {
+      color: var(--alpaca-ink);
+      background: color-mix(
+        in srgb,
+        var(--alpaca-accent) 8%,
+        var(--alpaca-paper)
+      );
+    }
+
+    .alpaca-filter-control-option-check {
+      color: var(--alpaca-accent);
+    }
+  }
+}
+
 @include admin-theme("material") {
   @include light-theme($admin-bar: true) {
     #adminmenu li.wp-has-current-submenu > a.wp-has-current-submenu {

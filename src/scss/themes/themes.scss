@@ -293,6 +293,16 @@ body.wp-admin {
       box-shadow: var(--alpaca-popover-shadow);
     }
 
+    .alpaca-filter-control-option {
+      color: var(--alpaca-ink);
+      background: transparent;
+
+      &:is(:hover, :focus-visible, [aria-selected="true"]) {
+        color: var(--alpaca-ink);
+        background: var(--alpaca-dark-accent);
+      }
+    }
+
     .alpaca-issue-links-popover {
       .components-input-control__container {
         background: var(--alpaca-surface);
@@ -344,6 +354,26 @@ body.wp-admin {
   }
 
   #project-board-controls {
+    .alpaca-filter-control-clear {
+      border-radius: var(--alpaca-radius-control);
+      color: var(--alpaca-text-muted);
+      background: transparent;
+      @include transition(background-color, color);
+
+      .dashicons {
+        color: inherit;
+      }
+
+      &:is(:hover, :focus-visible) {
+        color: var(--alpaca-accent);
+        background: var(--alpaca-dark-accent);
+      }
+
+      &:focus-visible {
+        @include focus-ring(2px);
+      }
+    }
+
     .alpaca-board-search.alpaca-board-control {
       box-sizing: border-box;
       height: var(--alpaca-control-height);

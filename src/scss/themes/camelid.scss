@@ -91,6 +91,28 @@
 @include board-theme("camelid") {
   @include light-theme {
     #project-board-controls {
+      :is(
+        .alpaca-filter-control-trigger,
+        .alpaca-inbox-trigger,
+        .alpaca-board-search
+      ) {
+        border-width: var(--alpaca-border-width);
+        font-weight: 600;
+      }
+
+      .alpaca-board-filter-control.is-active-filter {
+        border-color: color-mix(
+          in srgb,
+          var(--alpaca-accent) 48%,
+          var(--alpaca-border-muted)
+        );
+        background: color-mix(
+          in srgb,
+          var(--alpaca-accent) 10%,
+          var(--alpaca-surface)
+        );
+      }
+
       .alpaca-board-filter-control.is-active-filter
         .alpaca-filter-control-trigger {
         min-height: 0;

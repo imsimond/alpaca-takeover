@@ -490,10 +490,13 @@ body.wp-admin.alpaca-theme-othello .components-modal__frame.alpaca-details-modal
 }
 
 body.wp-admin.alpaca-theme-othello.toplevel_page_project-board #project-board-controls .alpaca-board-control {
+  border-radius: var(--alpaca-radius-control);
   border-color: var(--alpaca-border-muted);
   min-height: 40px;
   color: var(--alpaca-ink);
   background: var(--alpaca-dark-surface);
+  box-shadow: none;
+  font-weight: 500;
 }
 
 body.wp-admin.alpaca-theme-othello.toplevel_page_project-board #project-board-controls .alpaca-board-control.alpaca-board-search .components-input-control__input {
@@ -506,25 +509,36 @@ body.wp-admin.alpaca-theme-othello.toplevel_page_project-board #project-board-co
   background: var(--alpaca-dark-accent);
 }
 
-body.wp-admin.alpaca-theme-othello.toplevel_page_project-board #project-board-controls .alpaca-board-filter-control.is-active-filter .alpaca-filter-control-trigger {
+body.wp-admin.alpaca-theme-othello.toplevel_page_project-board #project-board-controls .alpaca-board-filter-control.is-active-filter {
   border-color: var(--alpaca-accent);
-  color: var(--alpaca-text-on-accent);
-  background: var(--alpaca-accent);
+  background: color-mix(in srgb, var(--alpaca-accent) 12%, var(--alpaca-dark-surface));
 }
 
-body.wp-admin.alpaca-theme-othello.toplevel_page_project-board .alpaca-filter-control-popover .components-toggle-group-control, body.wp-admin.alpaca-theme-othello.toplevel_page_project-board .alpaca-deadline-filter-popover .components-toggle-group-control {
+body.wp-admin.alpaca-theme-othello.toplevel_page_project-board #project-board-controls .alpaca-board-filter-control.is-active-filter .alpaca-filter-control-trigger {
+  color: inherit;
+  box-shadow: none;
+  background: none;
+  border: 0;
+  border-radius: 0;
+}
+
+body.wp-admin.alpaca-theme-othello.toplevel_page_project-board .alpaca-filter-control-option {
   color: var(--alpaca-ink);
-  background: var(--alpaca-dark-surface);
-  border-color: var(--alpaca-border-muted);
+  background: none;
 }
 
-body.wp-admin.alpaca-theme-othello.toplevel_page_project-board .alpaca-filter-control-popover .components-toggle-group-control-option-base, body.wp-admin.alpaca-theme-othello.toplevel_page_project-board .alpaca-deadline-filter-popover .components-toggle-group-control-option-base {
+body.wp-admin.alpaca-theme-othello.toplevel_page_project-board .alpaca-filter-control-option:is(:hover, :focus-visible, [aria-selected="true"]) {
   color: var(--alpaca-ink);
+  background: var(--alpaca-dark-accent);
 }
 
-body.wp-admin.alpaca-theme-othello.toplevel_page_project-board .alpaca-filter-control-popover .components-toggle-group-control-option-base[aria-checked="true"], body.wp-admin.alpaca-theme-othello.toplevel_page_project-board .alpaca-deadline-filter-popover .components-toggle-group-control-option-base[aria-checked="true"] {
-  color: var(--alpaca-text-on-accent);
-  background: var(--alpaca-accent);
+body.wp-admin.alpaca-theme-othello.toplevel_page_project-board .alpaca-filter-control-option:focus-visible {
+  outline: 2px solid var(--alpaca-accent);
+  outline-offset: -2px;
+}
+
+body.wp-admin.alpaca-theme-othello.toplevel_page_project-board .alpaca-filter-control-option-check {
+  color: var(--alpaca-accent);
 }
 
 body.wp-admin.alpaca-theme-othello .alpaca-details-grid__item .alpaca-deadline-control .components-button, body.wp-admin.alpaca-theme-othello .alpaca-details-grid__item .alpaca-deadline-control .components-button:hover, body.wp-admin.alpaca-theme-othello .alpaca-details-grid__item .alpaca-deadline-control .components-button:active, body.wp-admin.alpaca-theme-othello .alpaca-details-grid__item .alpaca-deadline-control .components-button:focus {

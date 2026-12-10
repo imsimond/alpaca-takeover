@@ -485,9 +485,12 @@
   &.toplevel_page_project-board {
     #project-board-controls .alpaca-board-control {
       min-height: 40px;
+      border-radius: var(--alpaca-radius-control);
       border-color: var(--alpaca-border-muted);
       color: var(--alpaca-ink);
       background: var(--alpaca-dark-surface);
+      box-shadow: none;
+      font-weight: 500;
 
       &.alpaca-board-search .components-input-control__input {
         color: var(--alpaca-ink);
@@ -501,29 +504,41 @@
     }
 
     #project-board-controls
-      .alpaca-board-filter-control.is-active-filter
-      .alpaca-filter-control-trigger {
+      .alpaca-board-filter-control.is-active-filter {
       border-color: var(--alpaca-accent);
-      color: var(--alpaca-text-on-accent);
-      background: var(--alpaca-accent);
+      background: color-mix(
+        in srgb,
+        var(--alpaca-accent) 12%,
+        var(--alpaca-dark-surface)
+      );
     }
 
-    .alpaca-filter-control-popover,
-    .alpaca-deadline-filter-popover {
-      .components-toggle-group-control {
+    #project-board-controls
+      .alpaca-board-filter-control.is-active-filter
+      .alpaca-filter-control-trigger {
+      border: 0;
+      border-radius: 0;
+      color: inherit;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .alpaca-filter-control-option {
+      color: var(--alpaca-ink);
+      background: transparent;
+
+      &:is(:hover, :focus-visible, [aria-selected="true"]) {
         color: var(--alpaca-ink);
-        background: var(--alpaca-dark-surface);
-        border-color: var(--alpaca-border-muted);
+        background: var(--alpaca-dark-accent);
       }
 
-      .components-toggle-group-control-option-base {
-        color: var(--alpaca-ink);
-
-        &[aria-checked="true"] {
-          color: var(--alpaca-text-on-accent);
-          background: var(--alpaca-accent);
-        }
+      &:focus-visible {
+        @include focus-ring(-2px);
       }
+    }
+
+    .alpaca-filter-control-option-check {
+      color: var(--alpaca-accent);
     }
   }
 

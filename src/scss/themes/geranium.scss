@@ -173,6 +173,11 @@ $geranium-dark-tokens: (
       box-shadow: none;
     }
 
+    .alpaca-filter-control-option {
+      color: var(--alpaca-ink);
+      background: transparent;
+    }
+
     .alpaca-board-search {
       border: var(--alpaca-border-width) solid var(--alpaca-border-muted);
       border-radius: var(--alpaca-radius-control);
@@ -270,6 +275,32 @@ $geranium-dark-tokens: (
       &:focus-visible {
         @include focus-ring();
       }
+    }
+
+    .alpaca-board-filter-control.is-active-filter {
+      border-color: color-mix(
+        in srgb,
+        var(--alpaca-accent) 42%,
+        var(--alpaca-border-muted)
+      );
+      background-color: color-mix(
+        in srgb,
+        var(--alpaca-accent) 7%,
+        var(--alpaca-surface)
+      );
+    }
+
+    .alpaca-filter-control-option:is(
+      :hover,
+      :focus-visible,
+      [aria-selected="true"]
+    ) {
+      color: var(--alpaca-ink);
+      background: color-mix(
+        in srgb,
+        var(--alpaca-accent) 8%,
+        var(--alpaca-surface)
+      );
     }
   }
 }

@@ -80,6 +80,52 @@ body.toplevel_page_project-board.alpaca-theme-material.alpaca-mode-light #projec
     transparent);
 }
 
+body.toplevel_page_project-board.alpaca-theme-material #project-board-controls .alpaca-board-control {
+  border-radius: var(--alpaca-radius-control);
+  border-color: var(--alpaca-border-muted);
+  color: var(--alpaca-ink);
+  background: var(--alpaca-paper);
+  box-shadow: none;
+  font-weight: 500;
+}
+
+body.toplevel_page_project-board.alpaca-theme-material #project-board-controls .alpaca-board-control:is(:hover, .is-open) {
+  border-color: var(--alpaca-accent);
+  background: var(--alpaca-surface);
+}
+
+body.toplevel_page_project-board.alpaca-theme-material #project-board-controls .alpaca-board-control:focus-visible, body.toplevel_page_project-board.alpaca-theme-material #project-board-controls .alpaca-board-control:focus-within {
+  outline: 2px solid var(--alpaca-accent);
+  outline-offset: 2px;
+}
+
+body.toplevel_page_project-board.alpaca-theme-material #project-board-controls .alpaca-board-filter-control.is-active-filter {
+  border-color: color-mix(in srgb, var(--alpaca-accent) 48%, var(--alpaca-border-muted));
+  background: color-mix(in srgb, var(--alpaca-accent) 8%, var(--alpaca-paper));
+}
+
+body.toplevel_page_project-board.alpaca-theme-material #project-board-controls .alpaca-board-filter-control.is-active-filter .alpaca-filter-control-trigger {
+  color: inherit;
+  box-shadow: none;
+  background: none;
+  border: 0;
+  border-radius: 0;
+}
+
+body.toplevel_page_project-board.alpaca-theme-material #project-board-controls .alpaca-filter-control-option {
+  color: var(--alpaca-ink);
+  background: none;
+}
+
+body.toplevel_page_project-board.alpaca-theme-material #project-board-controls .alpaca-filter-control-option:is(:hover, :focus-visible, [aria-selected="true"]) {
+  color: var(--alpaca-ink);
+  background: color-mix(in srgb, var(--alpaca-accent) 8%, var(--alpaca-paper));
+}
+
+body.toplevel_page_project-board.alpaca-theme-material #project-board-controls .alpaca-filter-control-option-check {
+  color: var(--alpaca-accent);
+}
+
 body.wp-admin.alpaca-theme-material.alpaca-mode-light #wpadminbar {
   color: var(--alpaca-ink);
 }

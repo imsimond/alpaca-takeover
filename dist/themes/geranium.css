@@ -164,6 +164,11 @@ body.toplevel_page_project-board.alpaca-theme-geranium #project-board-controls :
   box-shadow: none;
 }
 
+body.toplevel_page_project-board.alpaca-theme-geranium #project-board-controls .alpaca-filter-control-option {
+  color: var(--alpaca-ink);
+  background: none;
+}
+
 body.toplevel_page_project-board.alpaca-theme-geranium #project-board-controls .alpaca-board-search {
   border: var(--alpaca-border-width) solid var(--alpaca-border-muted);
   border-radius: var(--alpaca-radius-control);
@@ -275,6 +280,16 @@ body.toplevel_page_project-board.alpaca-theme-geranium #project-board-controls :
 body.toplevel_page_project-board.alpaca-theme-geranium #project-board-controls :is(.alpaca-board-filter-control .alpaca-board-control, .alpaca-inbox-trigger):focus-visible {
   outline: 2px solid var(--alpaca-accent);
   outline-offset: 1px;
+}
+
+body.toplevel_page_project-board.alpaca-theme-geranium #project-board-controls .alpaca-board-filter-control.is-active-filter {
+  border-color: color-mix(in srgb, var(--alpaca-accent) 42%, var(--alpaca-border-muted));
+  background-color: color-mix(in srgb, var(--alpaca-accent) 7%, var(--alpaca-surface));
+}
+
+body.toplevel_page_project-board.alpaca-theme-geranium #project-board-controls .alpaca-filter-control-option:is(:hover, :focus-visible, [aria-selected="true"]) {
+  color: var(--alpaca-ink);
+  background: color-mix(in srgb, var(--alpaca-accent) 8%, var(--alpaca-surface));
 }
 
 body.wp-admin.alpaca-theme-geranium .components-modal__frame.alpaca-details-modal, body.wp-admin.alpaca-theme-geranium .components-modal__frame.alpaca-details-modal .components-modal__header {

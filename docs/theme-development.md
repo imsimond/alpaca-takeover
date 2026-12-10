@@ -65,6 +65,8 @@ Use the focus and transition helpers for repeated state styling; keep theme-spec
 
 Board columns use `--alpaca-columnbg`. Set its default on the theme body, then override it for subsequent columns with `nth-child()` selectors, as the built-in light themes do.
 
+Project Board filters use conventional dropdown triggers with vertically stacked options. Keep their geometry consistent with `--alpaca-radius-control` and the theme's surface, border, and accent tokens; align leading option icons with the trigger icon, and avoid capsule-shaped triggers or changing the dropdown layout.
+
 ## Force a Theme
 
 A site plugin can enforce a registered theme with `alpaca_takeover_forced_theme`. The Configure > Appearance tab is omitted while a valid registered theme is forced. Return a theme ID, not CSS or a URL.
